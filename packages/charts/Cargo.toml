@@ -12,5 +12,5 @@ crate-type = ["cdylib", "rlib"]
 [workspace]
 
 [dependencies]
-pyo3 = { version = "0.27", features = ["abi3-py310"] }
+pyo3 = { version = "0.30", features = ["abi3-py310"] }
 zacess-contrast-core = { path = "../../crates/contrast-core" }

@@ -90,9 +90,8 @@ if (options.lowVision) {
   setup("npm", ["run", "build"]);
   setup("npx", ["--no-install", "playwright", "install", "chromium"]);
   const { chromium } = await import("@playwright/test");
-  const { checkLowVision, sarif } = await import(
-    "../packages/low-vision/dist/index.js"
-  );
+  const { checkLowVision, sarif } =
+    await import("../packages/low-vision/dist/index.js");
   const browser = await chromium.launch();
   try {
     const page = await browser.newPage({

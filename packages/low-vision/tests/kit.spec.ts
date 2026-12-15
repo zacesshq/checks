@@ -69,6 +69,13 @@ test("applies line, paragraph, word and letter spacing", async ({ page }) => {
   <div id="paragraph" style="height:65px"><p>One</p><p>Two</p></div>
   <div id="line" style="height:23px">Label</div>
   <div id="width" style="width:64px;white-space:nowrap">a b c</div>`);
+  // the generic monospace font differs between systems, so the box is sized to its own text and
+  // only the added spacing can overflow it
+  await page.$eval("#width", (el) => {
+    const box = el as HTMLElement;
+    box.style.width = "max-content";
+    box.style.width = `${Math.ceil(box.getBoundingClientRect().width) + 2}px`;
+  });
   expect((await checkTextSpacing(page)).map((f) => f.element)).toEqual(
     expect.arrayContaining(["#line", "#paragraph", "#width"]),
   );

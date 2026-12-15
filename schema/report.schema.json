@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Zacess Contrast reports",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["scheme", "checks"],
+    "properties": {
+      "scheme": {"type": "string", "minLength": 1},
+      "checks": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/check"}}
+    }
+  },
+  "$defs": {
+    "colour": {"type": ["string", "null"], "pattern": "^#[0-9a-f]{6}$"},
+    "check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pair", "foreground", "background", "measure", "value", "floor", "status"],
+      "properties": {
+        "pair": {"type": "string"},
+        "foreground": {"$ref": "#/$defs/colour"},
+        "background": {"$ref": "#/$defs/colour"},
+        "measure": {"enum": ["ratio", "oklab_distance"]},
+        "value": {"type": ["number", "null"], "minimum": 0},
+        "floor": {"type": "number", "exclusiveMinimum": 0},
+        "status": {"enum": ["pass", "fail", "advisory", "not_checked"]}
+      },
+      "if": {"properties": {"status": {"const": "not_checked"}}},
+      "then": {"properties": {"value": {"type": "null"}}},
+      "else": {"properties": {"value": {"type": "number"}}}
+    }
+  }
+}

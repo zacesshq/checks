@@ -1,0 +1,10 @@
+[package]
+name = "zacess-terminal"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+zacess-contrast-core = { path = "../contrast-core" }
+unicode-width = "0.2"

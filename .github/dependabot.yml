@@ -1,0 +1,59 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+      time: "18:00"
+      timezone: Europe/London
+    open-pull-requests-limit: 3
+    labels: ["dependencies"]
+    commit-message:
+      prefix: chore
+    groups:
+      actions:
+        patterns: ["*"]
+
+  # the root workspace holds the Rust crates; the chart bindings keep a workspace and lockfile of their own
+  - package-ecosystem: cargo
+    directories: [/, /packages/charts]
+    schedule:
+      interval: monthly
+      time: "18:00"
+      timezone: Europe/London
+    open-pull-requests-limit: 3
+    labels: ["dependencies"]
+    commit-message:
+      prefix: chore
+    groups:
+      cargo-minor-patch:
+        update-types: [minor, patch]
+
+  # the root lockfile covers the npm workspaces in packages/
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+      time: "18:00"
+      timezone: Europe/London
+    open-pull-requests-limit: 3
+    labels: ["dependencies"]
+    commit-message:
+      prefix: chore
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: pip
+    directories: [/packages/charts, /packages/pytest-zacess]
+    schedule:
+      interval: monthly
+      time: "18:00"
+      timezone: Europe/London
+    open-pull-requests-limit: 3
+    labels: ["dependencies"]
+    commit-message:
+      prefix: chore
+    groups:
+      pip-minor-patch:
+        update-types: [minor, patch]

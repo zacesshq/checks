@@ -1,0 +1,17 @@
+{
+  "name": "zacess-checks",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w zacess-low-vision",
+    "typecheck": "npm run typecheck -w zacess-low-vision",
+    "test": "npm test -w zacess-low-vision",
+    "check:web": "npm run check:web -w zacess-low-vision",
+    "lint": "prettier --check \"packages/low-vision/**/*.ts\" \"!**/dist/**\" crates/tokens/compare.mjs scripts/check.mjs packages/low-vision/bundle.mjs packages/confidence/*.{js,ts,html}"
+  },
+  "devDependencies": {
+    "prettier": "3.6.2"
+  }
+}

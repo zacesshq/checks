@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pytest-zacess"
+version = "0.1.0"
+description = "Check an open Playwright page for low vision barriers in pytest"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+dependencies = ["pytest>=8", "pytest-playwright[base-url]>=0.10", "playwright>=1.50"]
+
+[project.entry-points.pytest11]
+zacess = "pytest_zacess.plugin"
+
+[tool.setuptools.package-data]
+pytest_zacess = ["browser.js"]
+
+[project.optional-dependencies]
+test = ["flask>=3", "ruff", "mypy"]

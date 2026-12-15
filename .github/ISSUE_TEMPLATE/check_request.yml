@@ -1,0 +1,44 @@
+name: Check request
+description: Suggest a new check, file format or output.
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind
+      options:
+        - A new check
+        - A new file format to read
+        - A new report or output format
+        - A change to an existing check
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What would this catch that our checks miss today? Who finds it hard to read or use?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: How it should work, the floor it should use and where that floor comes from (for example a WCAG success criterion).
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: An example
+      description: A small file, page or pair of colours the check should flag.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and discussions for this idea.
+          required: true
+        - label: I have read the [Code of Conduct](https://github.com/zacesshq/checks/blob/main/CODE_OF_CONDUCT.md).
+          required: true

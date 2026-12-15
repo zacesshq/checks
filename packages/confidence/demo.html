@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-GB">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Check recognised text | Zacess</title>
+  <style>
+    body {
+      margin: 0;
+      background: white;
+      color: #111;
+      font:
+        1.25rem/1.6 system-ui,
+        sans-serif;
+    }
+    main {
+      max-width: 42rem;
+      padding: clamp(1rem, 4vw, 3rem);
+      margin: auto;
+      overflow-wrap: anywhere;
+    }
+    h1 {
+      font-size: 1.8em;
+      line-height: 1.2;
+      border-block-start: 0.22em solid #ffd400;
+      padding-block-start: 0.5em;
+    }
+  </style>
+  <main>
+    <h1>Check recognised text</h1>
+    <p>
+      These words come from a scan of circuit notes. A dotted underline and a
+      question mark show where to check the scan. Raise a percentage to flag
+      more words.
+    </p>
+    <zacess-confidence></zacess-confidence>
+    <p>
+      Compare the last two words with the original, “160 Ω”. The recogniser read
+      the unit as Q.
+    </p>
+  </main>
+  <script type="module">
+    import "./confidence.js";
+    document.querySelector("zacess-confidence").words = [
+      ["A", 82, 174, 31],
+      ["load", 82, 217, 64],
+      ["current", 96, 294, 108],
+      ["of", 97, 414, 31],
+      ["2.2", 97, 458, 47],
+      ["mA", 97, 522, 51],
+      ["through", 96, 585, 115],
+      ["160", 93, 727, 58],
+      ["Q", 93, 798, 23],
+    ].map(([text, percent, left, width]) => ({
+      text,
+      confidence: percent / 100,
+      left,
+      top: 636,
+      width,
+      height: 25,
+    }));
+  </script>
+</html>

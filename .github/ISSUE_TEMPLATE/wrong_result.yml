@@ -1,0 +1,60 @@
+name: Wrong result
+description: A check passed something hard to read or failed something that reads well.
+labels: ["bug", "accessibility"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for telling us. A wrong result is a bug because people trust the report. You never need to share a diagnosis or anything personal: describe what you could or could not read and we will work from that. If you would rather report privately, email support@zacess.com.
+  - type: dropdown
+    id: direction
+    attributes:
+      label: What went wrong
+      options:
+        - It passed but the text was hard to read
+        - It failed but the text reads well
+        - The measured value or floor looks wrong
+        - The advice in the report did not help
+    validations:
+      required: true
+  - type: dropdown
+    id: check
+    attributes:
+      label: Which check
+      options:
+        - Terminal scheme
+        - Web page
+        - Chart
+        - Generated palette
+        - Recognised text review
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: pair
+    attributes:
+      label: The colours or page
+      description: The two colours as hex values, the scheme file or the page. A screenshot helps if you can share one.
+      placeholder: "Foreground #6B6B6B on background #FFFFFF reported as pass"
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: The report line
+      description: Paste the line from the report or the JSON entry for this pair.
+      render: text
+  - type: textarea
+    id: context
+    attributes:
+      label: Where you saw it (optional)
+      description: The app, screen and any zoom, opacity or wallpaper that might change what you saw.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues for this pair or page.
+          required: true
+        - label: I have read the [Code of Conduct](https://github.com/zacesshq/checks/blob/main/CODE_OF_CONDUCT.md).
+          required: true

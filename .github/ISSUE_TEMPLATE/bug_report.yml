@@ -1,0 +1,60 @@
+name: Bug report
+description: A check, library or the action does not work as documented.
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - Terminal scheme check (zacess-contrast)
+        - Contrast core (zacess-contrast-core)
+        - GitHub Action and SARIF
+        - Web page checks (zacess-low-vision)
+        - Chart checks (zacess-charts)
+        - pytest plugin (pytest-zacess)
+        - Accessible terminal output (zacess-terminal)
+        - Recognised text review (zacess-confidence)
+        - Palette generator (zacess-tokengen)
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you saw, including the full report or error message.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The command you ran and a small file that shows the problem, if you are allowed to share it.
+      placeholder: |
+        1. cargo run --locked -p zacess-contrast -- scheme.json
+        2. ...
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Device and version
+      description: The operating system, the Rust, Node or Python version and the commit or release you used.
+      placeholder: Ubuntu 24.04, Rust stable, commit abc1234
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and discussions for this problem.
+          required: true
+        - label: I have read the [Code of Conduct](https://github.com/zacesshq/checks/blob/main/CODE_OF_CONDUCT.md).
+          required: true

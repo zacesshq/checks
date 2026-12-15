@@ -1,0 +1,16 @@
+/target/
+.DS_Store
+node_modules/
+dist/
+test-results/
+playwright-report/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+packages/pytest-zacess/build/
+packages/pytest-zacess/src/pytest_zacess/browser.js
+packages/charts/target/
+packages/charts/python/**/*.so
+packages/charts/python/**/*.pyd

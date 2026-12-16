@@ -1,6 +1,5 @@
 {
   "name": "zacess-low-vision",
-  "private": true,
   "version": "0.1.0",
   "type": "module",
   "license": "Apache-2.0",
@@ -15,6 +14,32 @@
     "test": "playwright test tests/kit.spec.ts tests/confidence.spec.ts",
     "check:web": "playwright test tests/reader.spec.ts"
   },
-  "peerDependencies": {"@playwright/test": ">=1.50.0 <2"},
-  "devDependencies": {"@playwright/test": "1.66.0", "typescript": "7.0.2", "@types/node": "26.6.12"}
+  "peerDependencies": {
+    "@playwright/test": ">=1.50.0 <2"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "typescript": "7.0.2",
+    "@types/node": "26.6.12"
+  },
+  "description": "Playwright checks for reflow, text enlargement, spacing and target size",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zacesshq/checks.git",
+    "directory": "packages/low-vision"
+  },
+  "keywords": [
+    "accessibility",
+    "low-vision",
+    "playwright"
+  ],
+  "files": [
+    "dist/*.js",
+    "dist/*.d.ts",
+    "NOTICE",
+    "LICENSE"
+  ]
 }

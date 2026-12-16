@@ -1,7 +1,10 @@
 # Zacess low vision checks
 
-We check the page you have open, including a document or a menu. This private package
-runs alongside axe in Playwright Test. From the workspace root run `npm ci --ignore-scripts`,
+We check the page you have open, including a document or a menu. The package
+runs alongside axe in Playwright Test. In a Playwright project install it with
+`npm install --save-dev zacess-low-vision @playwright/test`.
+
+From the workspace root run `npm ci --ignore-scripts`,
 `npm run build`, `npm run typecheck` and `npm test`. Install the two browsers first with
 `npx playwright install chromium webkit`.
 

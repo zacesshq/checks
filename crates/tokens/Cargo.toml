@@ -4,10 +4,14 @@ description = "Generate CSS colours with verified text and surface pairs"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-publish.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+readme = "README.md"
+keywords = ["accessibility", "low-vision", "tokens"]
+include = ["src/**", "README.md", "LICENSE", "NOTICE"]
 
 [dependencies]
-zacess-sarif = { path = "../sarif" }
-zacess-contrast-core = { path = "../contrast-core" }
+zacess-sarif = { version = "0.1.0", path = "../sarif" }
+zacess-contrast-core = { version = "0.1.0", path = "../contrast-core" }
 serde.workspace = true
 serde_json.workspace = true

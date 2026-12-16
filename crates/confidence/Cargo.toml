@@ -4,7 +4,11 @@ description = "Read positioned words and normalise recognition confidence"
 version = "0.1.0"
 license = "Apache-2.0"
 edition = "2024"
-publish = false
+repository.workspace = true
+rust-version.workspace = true
+readme = "README.md"
+keywords = ["accessibility", "low-vision", "confidence"]
+include = ["src/**", "README.md", "LICENSE", "NOTICE"]
 
 [dependencies]
 serde = { version = "1", features = ["derive"] }

@@ -4,6 +4,11 @@ edition = "2024"
 version = "0.1.0"
 license = "Apache-2.0"
 publish = false
+rust-version = "1.99"
+repository = "https://github.com/zacesshq/checks"
+description = "Native contrast functions for Zacess Charts"
+keywords = ["accessibility", "matplotlib"]
+readme = "README.md"
 
 [lib]
 name = "_contrast"

@@ -20,5 +20,5 @@ let words = zacess_confidence::from_tsv(tsv)?;
 let json = serde_json::to_string(&words)?;
 ```
 
-The [web component](../../packages/confidence/README.md) accepts this list as data.
+The [web component](https://github.com/zacesshq/checks/blob/main/packages/confidence/README.md) accepts this list as data.
 Run `cargo test --locked -p zacess-confidence` from the workspace.

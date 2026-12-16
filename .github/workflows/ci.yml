@@ -81,7 +81,7 @@ jobs:
           cargo test --locked
           ruff check python tests
           python -m pytest tests
-      - run: python -m pytest tests/test_sarif.py
+      - run: python -m pytest tests/test_sarif.py tests/test_release.py
       - uses: ./
         with:
           config: fixtures/action.json
@@ -91,3 +91,38 @@ jobs:
           ruff format --check packages/pytest-zacess/src packages/pytest-zacess/tests
           mypy packages/pytest-zacess/src
           python -m pytest -W error::pytest.PytestDeprecationWarning packages/pytest-zacess/tests --browser chromium --browser webkit
+  consumer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: tooling
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+      - name: Prepare the consumer checkout
+        run: |
+          cp tooling/fixtures/zacess.json theme.json
+          echo '{"contrast":{"files":["theme.json"]}}' > pass.json
+          echo '{"contrast":{"files":["theme.json"],"strict":true}}' > fail.json
+          cd tooling
+          node --test tests/consumer.test.mjs
+      - uses: ./tooling
+        id: good
+        with:
+          config: pass.json
+      - uses: ./tooling
+        id: bad
+        continue-on-error: true
+        with:
+          config: fail.json
+      - name: Require a finding in the failing report
+        env:
+          STATUS: ${{ steps.bad.outcome }}
+          GOOD: ${{ steps.good.outputs.sarif }}
+          BAD: ${{ steps.bad.outputs.sarif }}
+        run: |
+          test "$STATUS" = failure
+          jq -e '[.runs[].results[] | select(.level=="error")] | length == 0' "$GOOD"
+          jq -e '[.runs[].results[] | select(.level=="error")] | length > 0' "$BAD"

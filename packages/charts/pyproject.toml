@@ -3,12 +3,24 @@ requires = ["maturin>=1.16.0,<2"]
 build-backend = "maturin"
 
 [project]
+readme = "README.md"
+license-files = ["LICENSE", "NOTICE"]
+keywords = ["accessibility", "low-vision", "matplotlib"]
 name = "zacess-charts"
 requires-python = ">=3.10"
+description = "Check and improve Matplotlib charts for low vision"
 dynamic = ["version"]
 dependencies = ["matplotlib>=3.10.9", "numpy>=2.2.6"]
 license = "Apache-2.0"
 
 [tool.maturin]
+exclude = ["**/__pycache__/**", "**/*.pyc"]
 python-source = "python"
 module-name = "zacess_charts._contrast"
+
+[project.urls]
+Repository = "https://github.com/zacesshq/checks"
+
+# the default dependency inventory embeds absolute paths to both local crates
+[tool.maturin.sbom]
+rust = false

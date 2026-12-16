@@ -1,5 +1,8 @@
 # Confidence marks for recognised text
 
+Use `npm install zacess-confidence` and import `zacess-confidence` in a bundled app.
+For the example below serve the package files together.
+
 Run `python3 -m http.server 8080 --bind 127.0.0.1 --directory packages/confidence`
 from the workspace and open the [local demo](http://127.0.0.1:8080/demo.html).
 The demo reads a small sample from the circuit notes. It makes no requests for
@@ -16,7 +19,7 @@ recognition or document storage.
 </script>
 ```
 
-Serve the module with its en-GB.json catalogue. Use the [Rust converter](../../crates/confidence/README.md)
+Serve the module with its en-GB.json catalogue. Use the [Rust converter](https://github.com/zacesshq/checks/blob/main/crates/confidence/README.md)
 for Tesseract TSV, hOCR XHTML and ALTO XML. Pass words in reading order. The
 component reflows their text and keeps the source rectangles in data-bounds.
 It never interprets recognised text as markup.

@@ -85,7 +85,7 @@ See [how to contribute](CONTRIBUTING.md), [accessibility](ACCESSIBILITY.md) and
 
 ## Low vision checks
 
-Our [private Playwright package](packages/low-vision/README.md) checks reflow, text
+Our [Playwright package](packages/low-vision/README.md) checks reflow, text
 enlargement, spacing and target size against an open page. Run `npm run check:web`
 after building the package and the sibling Zacess web app. The
 [pytest plugin](packages/pytest-zacess/README.md) injects the same checks in Python.

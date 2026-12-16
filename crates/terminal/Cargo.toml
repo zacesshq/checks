@@ -1,10 +1,15 @@
 [package]
 name = "zacess-terminal"
+description = "Write accessible command line output for terminals and screen readers"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-publish.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+readme = "README.md"
+keywords = ["accessibility", "low-vision", "terminal"]
+include = ["src/**", "README.md", "LICENSE", "NOTICE"]
 
 [dependencies]
-zacess-contrast-core = { path = "../contrast-core" }
+zacess-contrast-core = { version = "0.1.0", path = "../contrast-core" }
 unicode-width = "0.2"

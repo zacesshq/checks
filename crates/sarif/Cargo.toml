@@ -1,9 +1,14 @@
 [package]
+description = "Write SARIF 2.1.0 findings for accessibility checks"
 name = "zacess-sarif"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-publish.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+readme = "README.md"
+keywords = ["accessibility", "low-vision", "sarif"]
+include = ["src/**", "README.md", "LICENSE", "NOTICE"]
 
 [dependencies]
 serde_json.workspace = true

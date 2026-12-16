@@ -1,4 +1,7 @@
 name: Zacess Checks
+branding:
+  icon: check-circle
+  color: blue
 description: Run the selected contrast, colour token and low vision checks
 inputs:
   config:
@@ -18,7 +21,10 @@ runs:
       shell: bash
       env:
         CONFIG_FILE: ${{ inputs.config }}
-      run: node "$GITHUB_ACTION_PATH/scripts/check.mjs"
+        ZACESS_REF: ${{ github.action_ref }}
+      run: |
+        command -v node >/dev/null || { echo "Install Node 24 before running Zacess Checks."; exit 2; }
+        node "$GITHUB_ACTION_PATH/scripts/check.mjs"
     - if: inputs.upload == 'true'
       uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c
       with:

@@ -1,0 +1,183 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+concurrency: release-${{ github.ref }}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - run: python scripts/release.py validate
+  build:
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8
+        with:
+          toolchain: stable
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - name: Prepare the files for the release owner
+        run: |
+          cargo build --locked --release -p zacess-contrast -p zacess-tokengen
+          mkdir binaries
+          for name in zacess-contrast zacess-tokengen; do
+            cp "target/release/$name" "binaries/$name-linux-x64"
+          done
+          (cd binaries && sha256sum -- *-linux-x64 > SHA256SUMS)
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: linux-x64
+          path: binaries/
+          if-no-files-found: error
+      - name: Build the browser bundle before packing the plugin
+        run: |
+          npm ci --ignore-scripts
+          npm run build
+          mkdir -p packages-out/plugin
+          npm pack -w zacess-confidence -w zacess-low-vision --pack-destination packages-out
+          python -m pip wheel --no-deps -w packages-out/plugin ./packages/pytest-zacess
+          cargo package --locked --workspace
+          python scripts/audit-archives.py target/package/*.crate packages-out/*.tgz packages-out/plugin/*.whl
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: packages
+          path: packages-out/
+          if-no-files-found: error
+  charts:
+    needs: verify
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8
+        with:
+          toolchain: stable
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - shell: bash
+        run: |
+          home_dir=$(python -c "from pathlib import Path; print(Path.home())")
+          repo_dir=$(python -c "from pathlib import Path; print(Path.cwd())")
+          export RUSTFLAGS="--remap-path-prefix=$home_dir=/src --remap-path-prefix=$repo_dir=/src/checks"
+          python -m pip wheel --no-deps -w wheels ./packages/charts
+          if [ "$RUNNER_OS" = Linux ]; then
+            python -m pip install auditwheel patchelf
+            auditwheel repair -w repaired wheels/*.whl
+          else
+            mv wheels repaired
+          fi
+          python scripts/audit-archives.py repaired/*.whl
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: chart-${{ matrix.os }}
+          path: repaired/*.whl
+          if-no-files-found: error
+  publish:
+    needs: [build, charts]
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8
+        with:
+          toolchain: stable
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: packages
+          path: packages-out
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: chart-*
+          merge-multiple: true
+          path: packages-out/charts
+      - id: crate0
+        run: python scripts/release.py cargo zacess-contrast-core
+      - id: crate1
+        run: python scripts/release.py cargo zacess-sarif
+      - id: crate2
+        run: python scripts/release.py cargo zacess-confidence
+      - id: crate3
+        run: python scripts/release.py cargo zacess-terminal
+      - id: crate4
+        run: python scripts/release.py cargo zacess-contrast
+      - id: crate5
+        run: python scripts/release.py cargo zacess-tokengen
+      - uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9
+        id: auth
+        if: steps.crate0.outputs.publish == 'true' || steps.crate1.outputs.publish == 'true' || steps.crate2.outputs.publish == 'true' || steps.crate3.outputs.publish == 'true' || steps.crate4.outputs.publish == 'true' || steps.crate5.outputs.publish == 'true'
+      - if: steps.crate0.outputs.publish == 'true'
+        run: cargo publish --locked -p zacess-contrast-core
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+      - if: steps.crate1.outputs.publish == 'true'
+        run: cargo publish --locked -p zacess-sarif
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+      - if: steps.crate2.outputs.publish == 'true'
+        run: cargo publish --locked -p zacess-confidence
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+      - if: steps.crate3.outputs.publish == 'true'
+        run: cargo publish --locked -p zacess-terminal
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+      - if: steps.crate4.outputs.publish == 'true'
+        run: cargo publish --locked -p zacess-contrast
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+      - if: steps.crate5.outputs.publish == 'true'
+        run: cargo publish --locked -p zacess-tokengen
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+      - id: npm0
+        run: python scripts/release.py npm zacess-confidence
+      - if: steps.npm0.outputs.publish == 'true'
+        run: npm publish ./packages-out/zacess-confidence-*.tgz --access public --provenance --ignore-scripts
+      - id: npm1
+        run: python scripts/release.py npm zacess-low-vision
+      - if: steps.npm1.outputs.publish == 'true'
+        run: npm publish ./packages-out/zacess-low-vision-*.tgz --access public --provenance --ignore-scripts
+      - id: python0
+        run: python scripts/release.py pypi pytest-zacess
+      - if: steps.python0.outputs.publish == 'true'
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086
+        with:
+          packages-dir: packages-out/plugin/
+      - id: python1
+        run: python scripts/release.py pypi zacess-charts
+      - if: steps.python1.outputs.publish == 'true'
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086
+        with:
+          packages-dir: packages-out/charts/

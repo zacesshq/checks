@@ -12,9 +12,10 @@ print(zc.check(fig))
 remaining = zc.fix(fig)
 ```
 
+For the wheel use `python -m pip install zacess-charts`.
 Install from the workspace with `python -m pip install ./packages/charts` in a virtual
 environment with Python 3.10 or later and stable Rust. Run `python -m pytest packages/charts/tests`
-with pytest installed. The [notebook](examples.ipynb) compares line, bar and scatter
+with pytest installed. The [notebook](https://github.com/zacesshq/checks/blob/main/packages/charts/examples.ipynb) compares line, bar and scatter
 charts before and after correction. Each example includes its source values.
 
 ## What we measure

@@ -3,6 +3,9 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
+readme = "README.md"
+license-files = ["LICENSE", "NOTICE"]
+keywords = ["accessibility", "low-vision", "pytest"]
 name = "pytest-zacess"
 version = "0.1.0"
 description = "Check an open Playwright page for low vision barriers in pytest"
@@ -18,3 +21,6 @@ pytest_zacess = ["browser.js"]
 
 [project.optional-dependencies]
 test = ["flask>=3", "ruff", "mypy"]
+
+[project.urls]
+Repository = "https://github.com/zacesshq/checks"

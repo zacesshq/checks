@@ -1,5 +1,6 @@
 # pytest-zacess
 
+Install with `python -m pip install pytest-zacess`.
 Use the low_vision fixture on a synchronous Playwright page. Build the shared browser
 code once from the checks workspace before installing the plugin into a virtual
 environment. A packaged wheel already contains the code and needs no Node runtime.
@@ -41,4 +42,4 @@ def test_list(page, low_vision):
     low_vision.targets(page, strict=True)
 ```
 
-See the [browser checks](../low-vision/README.md) for measurement limits.
+See the [browser checks](https://github.com/zacesshq/checks/blob/main/packages/low-vision/README.md) for measurement limits.

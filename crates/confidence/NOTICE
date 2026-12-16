@@ -1,0 +1,12 @@
+Zacess Checks
+
+The colour library adapts src/colour.rs from Zacess Profile at 7945b39.
+Zacess Profile, Copyright 2026 Isaac Adjei
+
+https://zacess.com
+https://github.com/zacesshq/profile
+
+This product is licensed under the Apache License, Version 2.0. See the LICENSE file.
+
+The generated terminal fixtures come from Zacess Themes 1.3.0.
+See fixtures/LICENSE for their MIT terms.

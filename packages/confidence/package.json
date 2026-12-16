@@ -1,9 +1,29 @@
 {
   "name": "zacess-confidence",
-  "private": true,
   "version": "0.1.0",
   "license": "Apache-2.0",
   "type": "module",
   "exports": "./confidence.js",
-  "types": "./confidence.d.ts"
+  "types": "./confidence.d.ts",
+  "description": "Review uncertain words in recognised text with an accessible web component",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zacesshq/checks.git",
+    "directory": "packages/confidence"
+  },
+  "keywords": [
+    "accessibility",
+    "low-vision",
+    "confidence"
+  ],
+  "files": [
+    "confidence.js",
+    "confidence.d.ts",
+    "en-GB.json",
+    "NOTICE",
+    "LICENSE"
+  ]
 }

@@ -1,22 +1,22 @@
 # Changelog
 
-We record changes that affect scheme authors and library users here.
-
 ## Unreleased
 
-### Changed
+### 0.1.0
 
-- Screen reader flags now override the environment for one command.
-- We set the adjustable Matplotlib size, contrast and colour distance limits as release defaults.
-
-### Added
-
-- SARIF 2.1.0 for contrast, token and low vision checks with one composite Action.
-- A Rust terminal output library and a Python package for Matplotlib charts.
-- A pytest plugin that runs the shared browser checks.
-- A confidence component and Rust converter for reviewing recognised text.
-- Windows Terminal and iTerm2 readers with WCAG 2 contrast checks.
-- Colour vision advisories, plain text output and a JSON report schema.
-- A private Playwright kit for reflow, text enlargement, spacing and target size.
-- CSS token generation from three colours with a per-mode contrast proof.
-- Issue forms for bugs, wrong results and check requests, a pull request template, code owners and monthly Dependabot updates.
+- Check a Windows Terminal or iTerm2 palette for low contrast. We report the colours,
+  the measured ratio and whether each pair passes. Colour vision simulations flag
+  pairs that may be hard to tell apart.
+- Generate CSS from three brand colours and see which combinations meet the contrast floor.
+- Test a page at narrow widths, with larger text and with extra spacing. The Playwright
+  kit and pytest plugin use the same checks. Both can also measure target sizes.
+- Run selected checks in one GitHub Action. Read the job summary or use the SARIF
+  report for code scanning. The command line tools also support plain text and JSON.
+- Check Matplotlib line, bar and scatter charts and fix common problems in place.
+  We set adjustable defaults for type size, line weight, markers and contrast.
+- Mark uncertain words in recognised text with a web component. A Rust library converts
+  recognition results to a shared format.
+- Write accessible terminal output in Rust. A command flag takes precedence over
+  the screen reader setting for that run.
+- We added forms for bugs, incorrect results and check requests, a pull request
+  template, code owners and monthly dependency updates.

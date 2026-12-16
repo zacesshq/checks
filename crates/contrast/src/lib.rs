@@ -1,5 +1,6 @@
 pub use zacess_contrast_core as colour;
 mod read;
+mod terminal;
 use colour::{Deficiency, Rgb, contrast_ratio, simulated_distance};
 pub use read::parse;
 use serde::{Deserialize, Serialize};
@@ -35,6 +36,8 @@ pub struct Scheme {
     pub cursor: Option<Rgb>,
     pub cursor_text: Option<Rgb>,
     pub dim: Option<Rgb>,
+    pub dim_ansi: Option<[Option<Rgb>; 8]>,
+    pub cursor_border: Option<Rgb>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -151,6 +154,33 @@ pub fn grade(s: &Scheme, rules: &Rules) -> Result<Report, String> {
             s.background,
             if dim { 4.5 } else { rules.text },
             background_role && !rules.strict_ansi,
+        );
+    }
+    if let Some(dim) = s.dim_ansi {
+        for (i, fg) in dim.into_iter().enumerate() {
+            let background_role = s.background.is_some_and(|bg| {
+                if bg.to_oklab().l < 0.5 {
+                    i == 0
+                } else {
+                    i == 7
+                }
+            });
+            pair(
+                &format!("faint {}", ANSI[i]),
+                fg,
+                s.background,
+                4.5,
+                background_role && !rules.strict_ansi,
+            );
+        }
+    }
+    if let Some(border) = s.cursor_border {
+        pair(
+            "cursor border",
+            Some(border),
+            s.background,
+            rules.non_text,
+            false,
         );
     }
     // a simulation warns about relying on colour alone without changing the WCAG result

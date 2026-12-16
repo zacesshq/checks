@@ -9,7 +9,7 @@ We run the sections you include. This example checks a Windows Terminal scheme.
 }
 ```
 
-Use the matching release tag. The first release will be v0.1.0.
+Pin a release tag, such as v0.1.0.
 
 ```yaml
 name: Accessibility

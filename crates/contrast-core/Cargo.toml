@@ -5,7 +5,8 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 repository.workspace = true
-rust-version.workspace = true
+# Zacess Profile still supports this version, so it stays below the workspace one
+rust-version = "1.88"
 readme = "README.md"
 keywords = ["accessibility", "low-vision", "contrast-core"]
 include = ["src/**", "README.md", "LICENSE", "NOTICE"]

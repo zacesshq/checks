@@ -26,6 +26,18 @@ jobs:
           target/release/zacess-tokengen '#111111' '#ffffff' '#ffd400' --preset zacess --out target/site
           target/release/zacess-tokengen '#111111' '#ffffff' '#ffd400' --preset zacess --out target/site --check
       - run: target/release/zacess-contrast --config fixtures/rules.json fixtures/zacess.json fixtures/*.itermcolors
+  older-rust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec
+        with:
+          # keep in step with rust-version in the two crates below
+          toolchain: "1.88"
+      - run: cargo build --locked -p zacess-terminal -p zacess-contrast-core
+      - run: cargo test --locked -p zacess-terminal -p zacess-contrast-core
   low-vision:
     runs-on: ubuntu-latest
     timeout-minutes: 15

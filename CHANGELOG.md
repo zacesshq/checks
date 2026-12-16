@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-16
+
+- `zacess-terminal` and `zacess-contrast-core` now support Rust 1.88. CI builds and tests
+  both on that version. The other crates still need Rust 1.99.
+
 ## [0.2.0] - 2026-12-16
 
 ### Added

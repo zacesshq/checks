@@ -7,7 +7,7 @@ readme = "README.md"
 license-files = ["LICENSE", "NOTICE"]
 keywords = ["accessibility", "low-vision", "pytest"]
 name = "pytest-zacess"
-version = "0.1.0"
+version = "0.2.0"
 description = "Check an open Playwright page for low vision barriers in pytest"
 license = "Apache-2.0"
 requires-python = ">=3.10"

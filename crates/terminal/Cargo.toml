@@ -11,5 +11,5 @@ keywords = ["accessibility", "low-vision", "terminal"]
 include = ["src/**", "README.md", "LICENSE", "NOTICE"]
 
 [dependencies]
-zacess-contrast-core = { version = "0.1.0", path = "../contrast-core" }
+zacess-contrast-core = { version = "0.2.0", path = "../contrast-core" }
 unicode-width = "0.2"

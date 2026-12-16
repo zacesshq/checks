@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-16
+
 ### Added
 
 - Check Alacritty, kitty, Ghostty and WezTerm schemes, plus Base16 and Base24 palettes.

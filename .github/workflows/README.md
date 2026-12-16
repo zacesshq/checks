@@ -12,5 +12,8 @@ uses the sibling checkout and expects the same.
 The Python job tests the chart bindings, the pytest plugin and the SARIF reports.
 It runs the local composite Action with upload disabled.
 
+The older Rust job builds and tests the terminal and contrast core crates on Rust 1.88,
+the oldest version they support. The other crates follow the workspace version.
+
 The Rust job also generates the Zacess token preset and verifies the files in place.
 The browser comparison against a website checkout is a local review step.

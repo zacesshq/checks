@@ -11,6 +11,9 @@ cargo build --release --locked --workspace
 target/release/zacess-contrast --config fixtures/rules.json fixtures/zacess.json fixtures/*.itermcolors
 ```
 
+Keep `zacess-terminal` and `zacess-contrast-core` working on Rust 1.88. CI tests both
+on that version.
+
 For a new pairing, include a small example with the expected colours, the renderer
 behaviour that justifies them and tests on both sides of the floor. Keep decisions
 on raw values. Update the [schema](schema/report.schema.json) for report changes.

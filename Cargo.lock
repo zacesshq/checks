@@ -297,7 +297,7 @@ checksum = "8c3b93199df0ab874cdf0c6a94f0a0dc3423fe41f1cafb62b8bd7b1deb277aef"
 
 [[package]]
 name = "zacess-confidence"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "roxmltree",
  "serde",
@@ -306,7 +306,7 @@ dependencies = [
 
 [[package]]
 name = "zacess-contrast"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "plist",
  "saphyr-parser",
@@ -319,21 +319,21 @@ dependencies = [
 
 [[package]]
 name = "zacess-contrast-core"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "serde",
 ]
 
 [[package]]
 name = "zacess-sarif"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "serde_json",
 ]
 
 [[package]]
 name = "zacess-terminal"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "unicode-width",
  "zacess-contrast-core",
@@ -341,7 +341,7 @@ dependencies = [
 
 [[package]]
 name = "zacess-tokengen"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "serde",
  "serde_json",

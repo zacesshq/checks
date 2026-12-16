@@ -9,7 +9,7 @@ We run the sections you include. This example checks a Windows Terminal scheme.
 }
 ```
 
-Pin a release tag, such as v0.2.0.
+Pin a release tag, such as v0.2.1.
 
 ```yaml
 name: Accessibility
@@ -23,7 +23,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: zacesshq/checks@v0.2.0
+      - uses: zacesshq/checks@v0.2.1
         id: checks
 ```
 

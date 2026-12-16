@@ -54,6 +54,8 @@ fn windows(s: &Value) -> Result<Scheme, String> {
         ansi[i] = required(name)?;
     }
     Ok(Scheme {
+        dim_ansi: None,
+        cursor_border: None,
         name: s["name"]
             .as_str()
             .filter(|v| !v.trim().is_empty())
@@ -128,6 +130,8 @@ fn iterm(bytes: &[u8], name: &str) -> Result<Scheme, String> {
         background = None
     }
     Ok(Scheme {
+        dim_ansi: None,
+        cursor_border: None,
         name: name.to_string(),
         background,
         ansi,
@@ -150,6 +154,56 @@ pub fn parse(file_name: &str, bytes: &[u8]) -> Result<Vec<Scheme>, String> {
             .and_then(|stem| stem.to_str())
             .ok_or("missing file name")?;
         return Ok(vec![iterm(bytes, name)?]);
+    }
+    let lower = file_name.to_ascii_lowercase();
+    let yaml = lower.ends_with(".yaml") || lower.ends_with(".yml");
+    let json = matches!(
+        bytes.iter().find(|b| !b.is_ascii_whitespace()),
+        Some(b'{' | b'[')
+    );
+    if yaml || lower.ends_with(".toml") || (!lower.ends_with(".json") && !json) {
+        if yaml && bytes.len() > 256 * 1024 {
+            return Err("YAML scheme exceeds 256 KiB".into());
+        }
+        if !yaml && bytes.len() > 1024 * 1024 {
+            return Err("terminal scheme exceeds 1 MiB".into());
+        }
+        let text = std::str::from_utf8(bytes)
+            .map_err(|e| format!("invalid UTF-8 at byte {}", e.valid_up_to()))?;
+        let stem = std::path::Path::new(file_name)
+            .file_stem()
+            .and_then(|s| s.to_str())
+            .unwrap_or(file_name);
+        let name = text
+            .lines()
+            .next()
+            .and_then(|l| l.strip_prefix("# Zacess "))
+            .map(|n| format!("Zacess {}", n.trim()))
+            .unwrap_or_else(|| stem.to_owned());
+        if let Some(n) = text.lines().position(|l| l.len() > 4096) {
+            return Err(format!("line {}: exceeds 4096 bytes", n + 1));
+        }
+        let scheme = if yaml {
+            super::terminal::yaml(text, &name)?
+        } else if lower.ends_with(".toml") {
+            super::terminal::read_toml(text, &name)?
+        } else if lower.ends_with(".ghostty")
+            || text
+                .lines()
+                .find(|s| !s.trim().is_empty() && !s.trim_start().starts_with('#'))
+                .is_some_and(|l| {
+                    l.split_once('=')
+                        .is_some_and(|(k, _)| !k.trim().contains(char::is_whitespace))
+                })
+        {
+            super::terminal::ghostty(text, &name)?
+        } else {
+            super::terminal::kitty(text, &name)?
+        };
+        if scheme.foreground.is_none() {
+            return Err("missing foreground colour".into());
+        }
+        return Ok(vec![scheme]);
     }
     let value: Value = serde_json::from_slice(bytes).map_err(|e| e.to_string())?;
     match value.get("schemes").unwrap_or(&value) {

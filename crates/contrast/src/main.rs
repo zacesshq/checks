@@ -1,5 +1,23 @@
-use std::{env, fs, process::ExitCode};
+use std::{env, fs, io::Read, process::ExitCode};
 use zacess_contrast::{Report, Rules, Status, colour::floor2, grade, parse};
+
+fn read_limited(path: &str) -> Result<Vec<u8>, String> {
+    let lower = path.to_ascii_lowercase();
+    let yaml = lower.ends_with(".yaml") || lower.ends_with(".yml");
+    let (limit, label) = if yaml {
+        (256 * 1024, "256 KiB")
+    } else {
+        (8 * 1024 * 1024, "8 MiB")
+    };
+    let mut bytes = Vec::new();
+    fs::File::open(path)
+        .and_then(|f| f.take(limit + 1).read_to_end(&mut bytes))
+        .map_err(|e| format!("{path}: {e}"))?;
+    if bytes.len() as u64 > limit {
+        return Err(format!("{path}: scheme file exceeds {label}"));
+    }
+    Ok(bytes)
+}
 
 const USAGE: &str =
     "zacess-contrast [--json|--sarif] [--level aa|aaa] [--config FILE] [--strict-ansi] FILE ...";
@@ -25,8 +43,12 @@ fn table(report: &Report) {
         println!(
             "{status:<12} {:<41} {:<7} {:<7} {value:>7} {:>6}  {}",
             c.pair,
-            c.foreground.map(|v| v.hex()).unwrap_or_default(),
-            c.background.map(|v| v.hex()).unwrap_or_default(),
+            c.foreground
+                .map(|v| v.hex())
+                .unwrap_or_else(|| "missing".into()),
+            c.background
+                .map(|v| v.hex())
+                .unwrap_or_else(|| "missing".into()),
             c.floor,
             c.measure
         );
@@ -59,7 +81,7 @@ fn run() -> Result<bool, String> {
             }
             "--config" => {
                 let file = args.next().ok_or(USAGE)?;
-                let bytes = fs::read(file).map_err(|e| e.to_string())?;
+                let bytes = read_limited(&file)?;
                 rules = serde_json::from_slice(&bytes).map_err(|e| e.to_string())?;
                 rules.validate()?;
             }
@@ -80,7 +102,7 @@ fn run() -> Result<bool, String> {
     rules.strict_ansi |= strict;
     let mut reports = Vec::new();
     for file in files {
-        let bytes = fs::read(&file).map_err(|e| format!("{file}: {e}"))?;
+        let bytes = read_limited(&file)?;
         for scheme in parse(&file, &bytes).map_err(|e| format!("{file}: {e}"))? {
             let report = grade(&scheme, &rules)?;
             if sarif {
@@ -94,7 +116,7 @@ fn run() -> Result<bool, String> {
                     let measured = c
                         .value
                         .map(|v| v.to_string())
-                        .unwrap_or_else(|| "not checked".into());
+                        .unwrap_or_else(|| "not checked, a solid colour is missing".into());
                     log.add(
                         id,
                         level,

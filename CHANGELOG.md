@@ -1,8 +1,19 @@
 # Changelog
 
-## Unreleased
+## [Unreleased]
 
-### 0.1.0
+### Added
+
+- Check Alacritty, kitty, Ghostty and WezTerm schemes, plus Base16 and Base24 palettes.
+  Each colour is paired the way that terminal draws it. A colour the file leaves out is
+  shown as missing.
+- Check explicit dim colours and the cursor border where a scheme sets them.
+
+### Changed
+
+- The contrast checker stops with a clear message on a file that is too large.
+
+## [0.1.0] - 2026-12-16
 
 - Check a Windows Terminal or iTerm2 palette for low contrast. We report the colours,
   the measured ratio and whether each pair passes. Colour vision simulations flag

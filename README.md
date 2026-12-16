@@ -3,7 +3,11 @@
 We check terminal colours, web pages, charts and generated palettes. We also provide
 libraries for accessible command output and reviewing recognised text.
 
-## Check a Windows Terminal or iTerm2 scheme
+## Check a terminal scheme
+
+We read Windows Terminal JSON, iTerm2 plists, Alacritty and WezTerm TOML, kitty
+and Ghostty colour files and Base16 and Base24 YAML. See the
+[format guide](crates/contrast/README.md) for colour pairs and limits.
 
 ```sh
 cargo run --locked -p zacess-contrast -- fixtures/zacess.json
@@ -79,9 +83,9 @@ fn check(bytes: &[u8]) -> Result<(), String> {
 ```
 
 The [contrast core](crates/contrast-core) holds the shared maths. The
-[terminal crate](crates/contrast) contains both readers, grading and the command line.
+[terminal crate](crates/contrast) contains the scheme readers, grading and the command line.
 See [how to contribute](CONTRIBUTING.md), [accessibility](ACCESSIBILITY.md) and
-[licensing](NOTICE). We keep the work local until review.
+[licensing](NOTICE).
 
 ## Low vision checks
 

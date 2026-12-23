@@ -1,0 +1,69 @@
+name: Zacess Contrast
+description: Check the colour contrast of terminal themes and write a job summary
+branding:
+  icon: eye
+  color: blue
+inputs:
+  files:
+    description: Repository-relative scheme files or glob patterns, one per line
+    required: true
+  level:
+    description: aa holds text to 4.5:1, aaa holds it to 7:1
+    default: aa
+  config:
+    description: Repository-relative JSON configuration for zacess-contrast
+    default: ''
+  strict-ansi:
+    description: Hold black and white background slots to the text floor when true
+    default: 'false'
+  wallpaper:
+    description: The colour behind a translucent window, such as #000000
+    default: ''
+  version:
+    description: The zacess-contrast release to run
+    default: 0.3.0
+  binary:
+    description: Repository-relative path to a zacess-contrast build to run instead of a release
+    default: ''
+  upload:
+    description: Upload to GitHub code scanning when true
+    default: 'false'
+  fail-on-findings:
+    description: Fail the job when a required pair fails
+    default: 'true'
+outputs:
+  sarif:
+    description: Local SARIF file
+    value: ${{ steps.contrast.outputs.sarif }}
+  json:
+    description: Local JSON report
+    value: ${{ steps.contrast.outputs.json }}
+  failed:
+    description: true when a required pair failed
+    value: ${{ steps.contrast.outputs.failed }}
+runs:
+  using: composite
+  steps:
+    - id: contrast
+      shell: bash
+      env:
+        INPUT_FILES: ${{ inputs.files }}
+        INPUT_LEVEL: ${{ inputs.level }}
+        INPUT_CONFIG: ${{ inputs.config }}
+        INPUT_STRICT_ANSI: ${{ inputs.strict-ansi }}
+        INPUT_WALLPAPER: ${{ inputs.wallpaper }}
+        INPUT_VERSION: ${{ inputs.version }}
+        INPUT_BINARY: ${{ inputs.binary }}
+      run: |
+        command -v node >/dev/null || { echo "Install Node 24 before running Zacess Contrast."; exit 2; }
+        node "$GITHUB_ACTION_PATH/../scripts/contrast.mjs"
+    - if: inputs.upload == 'true'
+      uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c
+      with:
+        sarif_file: ${{ steps.contrast.outputs.sarif }}
+        category: zacess-contrast
+    - if: steps.contrast.outputs.failed == 'true' && inputs.fail-on-findings == 'true'
+      shell: bash
+      run: |
+        echo "A required colour pair failed. The job summary lists each one."
+        exit 1

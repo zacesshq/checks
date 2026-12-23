@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+### Added
+
+- A contrast action at `zacesshq/checks/contrast` runs the standalone
+  [Zacess Contrast](https://github.com/zacesshq/contrast) checker on the scheme files you
+  list. The job summary names each failing pair with its colours, ratio, floor and line.
+  Advisories and unmeasured pairs fold into their own sections.
+
 ## [0.2.1] - 2026-12-16
 
 - `zacess-terminal` and `zacess-contrast-core` now support Rust 1.88. CI builds and tests

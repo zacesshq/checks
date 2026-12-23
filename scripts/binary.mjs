@@ -2,10 +2,19 @@ import { createHash } from "node:crypto";
 import { join } from "node:path";
 import { writeFileSync } from "node:fs";
 
-export async function releaseBinary(name, tag, folder, request = fetch) {
+// the standalone checker publishes its binaries from zacesshq/contrast with the same names
+export async function releaseBinary(
+  name,
+  tag,
+  folder,
+  request = fetch,
+  repository = "zacesshq/checks",
+) {
   if (!/^v\d+\.\d+\.\d+$/.test(tag)) throw Error("Expected a version tag");
+  if (!/^zacesshq\/[a-z-]+$/.test(repository))
+    throw Error("Expected a Zacess repository");
   const base =
-    "https://github.com/zacesshq/checks/releases/download/" + tag + "/";
+    "https://github.com/" + repository + "/releases/download/" + tag + "/";
   const asset = name + "-linux-x64";
   async function download(filename) {
     const response = await request(base + filename, {

@@ -9,7 +9,7 @@
     "typecheck": "npm run typecheck -w zacess-low-vision",
     "test": "npm test -w zacess-low-vision",
     "check:web": "npm run check:web -w zacess-low-vision",
-    "lint": "prettier --check \"packages/low-vision/**/*.ts\" \"!**/dist/**\" crates/tokens/compare.mjs scripts/check.mjs scripts/binary.mjs tests/consumer.test.mjs packages/low-vision/bundle.mjs packages/confidence/*.{js,ts,html}"
+    "lint": "prettier --check \"packages/low-vision/**/*.ts\" \"!**/dist/**\" crates/tokens/compare.mjs scripts/check.mjs scripts/binary.mjs scripts/contrast.mjs tests/contrast-action.test.mjs tests/consumer.test.mjs packages/low-vision/bundle.mjs packages/confidence/*.{js,ts,html}"
   },
   "devDependencies": {
     "prettier": "3.10.2"

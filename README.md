@@ -21,6 +21,7 @@ the background. The palette uses that slot as a background. Strict mode checks i
 ## Other checks
 
 - [Run selected checks and save SARIF](ACTION.md)
+- [Check terminal schemes with the contrast action](ACTION.md#contrast-action)
 - [Write accessible terminal output](crates/terminal/README.md)
 - [Check and adjust matplotlib charts](packages/charts/README.md)
 

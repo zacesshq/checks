@@ -1,0 +1,64 @@
+name: Contrast action
+on:
+  pull_request:
+    paths:
+      - contrast/**
+      - scripts/contrast.mjs
+      - scripts/binary.mjs
+      - tests/contrast-action.test.mjs
+      - crates/contrast/**
+      - crates/contrast-core/**
+      - fixtures/**
+      - .github/workflows/contrast-action.yml
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec
+        with:
+          toolchain: stable
+      # the same readers as the standalone release, built here so the test needs no download
+      - run: cargo build --locked -p zacess-contrast
+      - name: Unit tests, then the script against the build
+        env:
+          ZACESS_CONTRAST_BIN: target/debug/zacess-contrast
+        run: node --test tests/contrast-action.test.mjs
+      - uses: ./contrast
+        id: pass
+        with:
+          binary: target/debug/zacess-contrast
+          files: |
+            fixtures/zacess.json
+            fixtures/terminals/zacess.*
+      - uses: ./contrast
+        id: strict
+        continue-on-error: true
+        with:
+          binary: target/debug/zacess-contrast
+          files: fixtures/zacess.json
+          strict-ansi: true
+      - name: Require a clean pass and a failing strict run
+        env:
+          PASS_FAILED: ${{ steps.pass.outputs.failed }}
+          PASS_SARIF: ${{ steps.pass.outputs.sarif }}
+          STRICT_OUTCOME: ${{ steps.strict.outcome }}
+          STRICT_FAILED: ${{ steps.strict.outputs.failed }}
+          STRICT_SARIF: ${{ steps.strict.outputs.sarif }}
+        run: |
+          test "$PASS_FAILED" = false
+          test "$STRICT_OUTCOME" = failure
+          test "$STRICT_FAILED" = true
+          jq -e '[.runs[].results[] | select(.level=="error")] | length == 0' "$PASS_SARIF"
+          jq -e '[.runs[].results[] | select(.level=="error")] | length > 0' "$STRICT_SARIF"
